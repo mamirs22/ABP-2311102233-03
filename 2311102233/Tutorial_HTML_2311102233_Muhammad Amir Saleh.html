@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portofolio — Mahasiswa</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --bg2: #141414;
+      --card: #1a1a1a;
+      --border: #2a2a2a;
+      --accent: #c8a96e;
+      --accent2: #e8c98e;
+      --text: #e8e2d9;
+      --muted: #888;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* NOISE TEXTURE OVERLAY */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: rgba(13,13,13,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 999;
+    }
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--accent) !important;
+      letter-spacing: 0.05em;
+    }
+    .nav-link {
+      color: var(--muted) !important;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-link:hover { color: var(--accent) !important; }
+
+    /* HERO / HEADER */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 100px 0 60px;
+    }
+
+    .hero-line {
+      position: absolute;
+      width: 1px;
+      height: 60%;
+      background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+      opacity: 0.3;
+      animation: linePulse 4s ease-in-out infinite;
+    }
+    .hero-line:nth-child(1) { left: 85%; top: 10%; animation-delay: 1.5s; }
+
+    .profile-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+    .profile-ring {
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      opacity: 0.4;
+    }
+
+    .profile-img {
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--border);
+      display: block;
+      background: var(--card);
+    }
+    .profile-placeholder {
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 3px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: var(--accent);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 4px 14px;
+      border-radius: 2px;
+      margin-bottom: 1rem;
+    }
+
+    .hero-name {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      line-height: 1.05;
+      background: linear-gradient(135deg, var(--text) 40%, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nim-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+    .nim-badge span { color: var(--accent); }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.8;
+      margin-top: 1.2rem;
+    }
+
+    .btn-gold {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 10px 28px;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-gold:hover {
+      background: var(--accent);
+      color: #000;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .scroll-hint i { animation: bounce 2s infinite; }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    /* SECTION BASE */
+    section {
+      padding: 100px 0;
+      position: relative;
+      z-index: 1;
+    }
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(to right, var(--accent), transparent);
+      margin-bottom: 2.5rem;
+    }
+
+    /* ABOUT */
+    #about { background: var(--bg2); }
+
+    .about-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+    .about-text { color: #aaa; line-height: 1.9; font-size: 0.95rem; }
+
+    /* EDUCATION */
+    .edu-item {
+      display: flex;
+      gap: 1.5rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    .edu-item:last-child { border-bottom: none; }
+    .edu-year {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      min-width: 80px;
+      padding-top: 4px;
+    }
+    .edu-school { font-size: 1rem; font-weight: 500; color: var(--text); }
+    .edu-major { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+
+    /* SKILLS */
+    .skill-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    /* PORTFOLIO */
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: transform 0.4s, border-color 0.4s;
+      height: 100%;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+    }
+    .project-thumb {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--border);
+      font-size: 3rem;
+    }
+    .project-body { padding: 1.5rem; }
+    .project-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .project-title { font-size: 1.1rem; color: var(--text); margin-bottom: 0.5rem; }
+    .project-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.7; }
+
+    /* API WEATHER WIDGET */
+    #weather-section { background: var(--bg2); }
+
+    .weather-widget {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .weather-widget::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(200,169,110,0.06), transparent 70%);
+      pointer-events: none;
+    }
+    .weather-city {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .weather-temp {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      color: var(--text);
+      line-height: 1;
+    }
+    .weather-desc { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    .weather-extra { font-size: 0.78rem; color: var(--muted); margin-top: 1rem; }
+    .weather-extra span { color: var(--accent); margin: 0 8px; }
+    #weather-loading { color: var(--muted); font-size: 0.85rem; }
+
+    /* CONTACT */
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.2rem 1.5rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      text-decoration: none;
+      transition: all 0.3s;
+      margin-bottom: 1rem;
+    }
+    .contact-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateX(8px);
+    }
+    .contact-link i { font-size: 1.2rem; color: var(--accent); }
+    .contact-link small { display: block; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      z-index: 1;
+      position: relative;
+    }
+    footer span { color: var(--accent); }
+
+    /* FADE IN ANIMATION */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#hero">Portfolio.</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="bi bi-list text-light fs-4"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto gap-lg-3">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO / HEADER -->
+<section id="hero">
+  <div class="hero-line"></div>
+  <div class="hero-line"></div>
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-md-4 text-center fade-up">
+        <div class="profile-wrapper mx-auto">
+          <div class="profile-ring"></div>
+          <img src="image/Foto.png" alt="Foto Saya" class="profile-img">
+        </div>
+      </div>
+      <div class="col-md-8 fade-up" style="transition-delay:0.15s">
+        <div class="hero-tag">Mahasiswa Informatika</div>
+        <h1 class="hero-name">Muhammad Amir<br>Saleh</h1>
+        <div class="nim-badge">NIM <span>/ 2311102233</span></div>
+        <p class="hero-desc">
+          Mahasiswa Teknik Informatika aktif yang antusias dalam pengembangan web,
+          pemrograman, dan teknologi modern.
+        </p>
+        <div class="mt-4 d-flex gap-3 flex-wrap">
+          <a href="#portfolio" class="btn-gold">Lihat Karya</a>
+          <a href="#contact" class="btn-gold">Hubungi Saya</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <i class="bi bi-chevron-down"></i>
+  </div>
+</section>
+
+<!-- ABOUT ME -->
+<section id="about">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4 fade-up">
+        <p class="section-label">— About Me</p>
+        <h2 class="section-title">About<br>Me</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="col-lg-8 fade-up" style="transition-delay:0.1s">
+        <div class="about-card">
+          <p class="about-text">
+            Halo! Perkenalkan, saya <strong style="color:var(--accent)">Muhammad Amir Saleh</strong>, saya seorang mahasiswa 
+            Teknik Informatika di Universitas Telkom Purwokerto. 
+            Saya berasal dari provinsi Banten kabupaten Serang, saya anak bungsu dari 3 bersaudara.
+          </p>
+          <br>
+          <p class="about-text">
+            Saya merupakan mahasiswa yang aktif dalam kegiatan organisasi kampus, khususnya di bidang E-sport. Saya terlibat secara aktif dalam berbagai kegiatan organisasi yang membantu saya mengembangkan kemampuan kerja sama tim, komunikasi, dan manajemen waktu. Selain itu, saya juga memiliki pengalaman sebagai panitia dalam kegiatan kampus seperti TODAYS (masa orientasi mahasiswa baru), yang melatih saya dalam hal tanggung jawab.
+          </p>
+          <div class="row mt-4 g-3">
+            <div class="col-6">
+              <div style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted)">Kota</div>
+              <div style="color:var(--text);margin-top:4px">Purwokerto, Jawa Tengah</div>
+            </div>
+            <div class="col-6">
+              <div style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted)">Status</div>
+              <div style="color:var(--text);margin-top:4px">Mahasiswa Aktif</div>
+            </div>
+            <div class="col-6">
+              <div style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted)">Program Studi</div>
+              <div style="color:var(--text);margin-top:4px">Teknik Informatika</div>
+            </div>
+            <div class="col-6">
+              <div style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted)">Angkatan</div>
+              <div style="color:var(--text);margin-top:4px">2023</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="fade-up">
+      <p class="section-label">— Education</p>
+      <h2 class="section-title">Riwayat<br>Pendidikan</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="row">
+      <div class="col-lg-8 fade-up" style="transition-delay:0.1s">
+
+        <div class="edu-item">
+          <div class="edu-year">2023 — Skrg</div>
+          <div>
+            <div class="edu-school">Universitas Telkom Purwokerto</div>
+            <div class="edu-major">S1 Teknik Informatika · Purwokerto</div>
+          </div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-year">2020 — 2023</div>
+          <div>
+            <div class="edu-school">SMA Negeri 1 Cikande</div>
+            <div class="edu-major">IPA — Ilmu Pengetahuan Alam</div>
+          </div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-year">2017 — 2020</div>
+          <div>
+            <div class="edu-school">MTs — As-Syamsuriyyah</div>
+            <div class="edu-major">Pendidikan Umum</div>
+          </div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-year">2011 — 2017</div>
+          <div>
+            <div class="edu-school">SDIT Syifa Fikriya</div>
+            <div class="edu-major">Pendidikan Dasar</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-6 fade-up">
+        <p class="section-label">— Skills</p>
+        <h2 class="section-title">Kemampuan<br>Teknis</h2>
+        <div class="divider"></div>
+
+        <div class="skill-item">
+          <div class="skill-label"><span>- Perencanaan Keuangan</span></div>
+          <div class="skill-label"><span>- Pelaporan Finansial</span></div>
+          <div class="skill-label"><span>- Kerja Tim</span></div>
+          <div class="skill-label"><span>- Desain Web</span></div>
+          <div class="skill-label"><span>- Pengembangan Web</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO / PROJECT -->
+<section id="portfolio">
+  <div class="container">
+    <div class="fade-up">
+      <p class="section-label">— Portfolio</p>
+      <h2 class="section-title">Proyek &<br>Karya</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="row g-4">
+  
+      <!-- Project 1 -->
+      <div class="col-md-4 fade-up">
+        <div class="project-card">
+          <div class="project-thumb d-flex align-items-center justify-content-center">
+            <i class="bi bi-cart3" style="font-size:3.5rem;color:#333"></i>
+          </div>
+          <div class="project-body">
+            <div class="project-tag">Web App · HTML</div>
+            <h4 class="project-title">Votio</h4>
+            <p class="project-desc">Web Votingan online berbasis HTML dan MySQL dengan fitur hasil vote otomatis, memudahkan kalian untuk memilih ketua kandidat dalam sekala kecil.</p>
+          </div>
+        </div>
+      </div>
+
+<!-- API WIDGET (AJAX / Web Service) -->
+<section id="weather-section">
+  <div class="container">
+    <div class="fade-up">
+      <p class="section-label">Web Service / Public API</p>
+      <h2 class="section-title">Data Cuaca<br>Real-Time</h2>
+      <div class="divider"></div>
+      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:2rem">
+        Data diambil langsung dari <strong style="color:var(--accent)">Open-Meteo Public API</strong> menggunakan AJAX (fetch) — 
+        tanpa API key, gratis & terbuka.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-5 fade-up">
+        <div class="weather-widget" id="weatherWidget">
+          <div id="weather-loading">
+            <i class="bi bi-arrow-repeat" style="animation:spin 1s linear infinite;display:inline-block"></i>
+            &nbsp;Mengambil data cuaca…
+          </div>
+          <div id="weather-result" style="display:none">
+            <div class="weather-city" id="w-city">Purwokerto, Jawa Tengah</div>
+            <div class="weather-temp" id="w-temp">—°</div>
+            <div class="weather-desc" id="w-desc">—</div>
+            <div class="weather-extra">
+              <span>💧 <span id="w-hum">—</span>%</span>
+              <span>🌬 <span id="w-wind">—</span> km/h</span>
+            </div>
+            <div style="font-size:0.7rem;color:#555;margin-top:1rem;letter-spacing:0.1em">
+              Diperbarui: <span id="w-time">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-7 fade-up" style="transition-delay:0.1s;display:flex;flex-direction:column;justify-content:center">
+        <h4 style="font-size:1.1rem;color:var(--text);margin-bottom:1rem">Bagaimana cara kerjanya?</h4>
+        <p style="color:var(--muted);font-size:0.88rem;line-height:1.8">
+          Widget ini menggunakan <strong style="color:var(--accent)">JavaScript Fetch API</strong> (AJAX) untuk 
+          memanggil endpoint dari <em>Open-Meteo.com</em> secara asinkron. 
+          Data berupa suhu, kelembapan, dan kecepatan angin diambil dalam format 
+          <strong style="color:var(--accent)">JSON</strong> lalu di-render ke DOM secara dinamis — 
+          tanpa me-reload halaman.
+        </p>
+        <div style="margin-top:1.5rem;background:var(--card);border:1px solid var(--border);padding:1rem;font-size:0.78rem;color:#666;font-family:monospace;line-height:1.7">
+          <span style="color:#c8a96e">fetch</span>(<span style="color:#88c0a0">'https://api.open-meteo.com/v1/forecast?...'</span>)<br>
+          &nbsp;&nbsp;.<span style="color:#c8a96e">then</span>(res => res.<span style="color:#c8a96e">json</span>())<br>
+          &nbsp;&nbsp;.<span style="color:#c8a96e">then</span>(data => {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#c8a96e">renderWeather</span>(data);<br>
+          &nbsp;&nbsp;})<br>
+          &nbsp;&nbsp;.<span style="color:#c8a96e">catch</span>(err => console.<span style="color:#c8a96e">error</span>(err));
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4 fade-up">
+        <p class="section-label">05 — Contact</p>
+        <h2 class="section-title">Hubungi<br>Saya</h2>
+        <div class="divider"></div>
+        <p style="color:var(--muted);font-size:0.88rem;line-height:1.8">
+          Jangan ragu untuk menghubungi saya melalui email atau media sosial di bawah ini.
+        </p>
+      </div>
+
+      <div class="col-lg-7 offset-lg-1 fade-up" style="transition-delay:0.1s">
+        <a href="mailto:mamirs2005@gmail.com" class="contact-link">
+          <i class="bi bi-envelope"></i>
+          <div>
+            <small>Email</small>
+            mamirs2005@gmail.com
+          </div>
+        </a>
+        <a href="https://github.com/mamirs22" target="_blank" class="contact-link">
+          <i class="bi bi-github"></i>
+          <div>
+            <small>GitHub</small>
+            github.com/mamirs22
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/aminggg" target="_blank" class="contact-link">
+          <i class="bi bi-linkedin"></i>
+          <div>
+            <small>LinkedIn</small>
+            linkedin.com/in/aminggg
+          </div>
+        </a>
+        <a href="https://instagram.com/maamiirrs_" target="_blank" class="contact-link">
+          <i class="bi bi-instagram"></i>
+          <div>
+            <small>Instagram</small>
+            @maamiirrs_
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>© 2026 <span>Muhammad Amir Saleh</span></p>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+
+  /* INTERSECTION OBSERVER (fade-up) */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        /* animate skill bars */
+        entry.target.querySelectorAll('.skill-fill').forEach(bar => {
+          bar.style.width = bar.dataset.width + '%';
+        });
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  /* WEATHER API (AJAX via fetch) */
+  // Koordinat Purwokerto, Jawa Tengah
+  const lat = -7.4167;
+  const lon = 109.2333;
+  const apiUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&timezone=Asia%2FJakarta`;
+
+  const WMO = {
+    0:'Cerah Sempurna ☀️', 1:'Sebagian Cerah 🌤', 2:'Berawan Sebagian ⛅',
+    3:'Mendung ☁️', 45:'Berkabut 🌫', 48:'Berkabut Beku 🌫',
+    51:'Gerimis Tipis 🌦', 53:'Gerimis 🌦', 55:'Gerimis Lebat 🌧',
+    61:'Hujan Ringan 🌧', 63:'Hujan Sedang 🌧', 65:'Hujan Lebat 🌧',
+    80:'Hujan Lokal 🌦', 81:'Hujan Lokal Sedang 🌧', 82:'Hujan Lokal Lebat ⛈',
+    95:'Badai Petir ⛈', 96:'Badai Petir + Es ⛈', 99:'Badai Es ⛈'
+  };
+
+  fetch(apiUrl)
+    .then(res => res.json())
+    .then(data => {
+      const c = data.current;
+      document.getElementById('w-temp').textContent = Math.round(c.temperature_2m) + '°C';
+      document.getElementById('w-desc').textContent = WMO[c.weather_code] || 'Tidak diketahui';
+      document.getElementById('w-hum').textContent = c.relative_humidity_2m;
+      document.getElementById('w-wind').textContent = c.wind_speed_10m;
+      const now = new Date();
+      document.getElementById('w-time').textContent = now.toLocaleTimeString('id-ID', {hour:'2-digit',minute:'2-digit'});
+      document.getElementById('weather-loading').style.display = 'none';
+      document.getElementById('weather-result').style.display = 'block';
+    })
+    .catch(err => {
+      document.getElementById('weather-loading').textContent = '⚠ Gagal memuat data cuaca.';
+      console.error('Weather API Error:', err);
+    });
+</script>
+</body>
+</html>
